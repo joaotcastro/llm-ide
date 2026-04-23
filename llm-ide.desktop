@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=LLM IDE
+Comment=AI Coding Assistant with Multi-Agent Support
+Exec=xdg-open http://192.168.1.194:5173
+Icon=utilities-terminal
+Type=Application
+Categories=Development;AI;
+Terminal=false

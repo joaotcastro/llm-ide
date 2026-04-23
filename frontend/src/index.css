@@ -1,0 +1,106 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0a0a0b;
+  --bg2: #111113;
+  --bg3: #18181c;
+  --bg4: #1e1e24;
+  --border: #2a2a32;
+  --border2: #35353f;
+  --text: #e8e8f0;
+  --text2: #9090a8;
+  --text3: #5a5a72;
+  --accent: #00d4aa;
+  --accent2: #00a882;
+  --kimi: #6c8fff;
+  --ollama: #ff7c4d;
+  --danger: #ff4d6a;
+  --warn: #ffb347;
+  --mono: 'Berkeley Mono', 'Fira Code', monospace;
+  --sans: 'DM Sans', sans-serif;
+}
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: var(--sans);
+  color: var(--text);
+}
+
+input, textarea {
+  font-family: var(--sans);
+  color: var(--text);
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--accent);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-family: var(--mono);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.pill.kimi { background: rgba(108,143,255,0.15); color: var(--kimi); border: 1px solid rgba(108,143,255,0.3); }
+.pill.ollama { background: rgba(255,124,77,0.15); color: var(--ollama); border: 1px solid rgba(255,124,77,0.3); }
+.pill.accent { background: rgba(0,212,170,0.1); color: var(--accent); border: 1px solid rgba(0,212,170,0.25); }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+@keyframes glow { 0%, 100% { box-shadow: 0 0 5px rgba(0,212,170,0.2); } 50% { box-shadow: 0 0 20px rgba(0,212,170,0.4); } }
+
+.glow-effect {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.slide-in {
+  animation: slideIn 0.3s ease;
+}
+
+.message-appear {
+  animation: fadeIn 0.3s ease;
+}
+
+.token-counter {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text3);
+  transition: color 0.3s;
+}
+
+.token-counter.warning {
+  color: var(--warn);
+}
+
+.token-counter.danger {
+  color: var(--danger);
+}
